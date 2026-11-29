@@ -1,5 +1,7 @@
 # OpenSilk Accounting Kit
 
+**English** · [Tiếng Việt](README.vi.md)
+
 ### Build accounting software with your AI agent. Start from a real ledger, not from debits and credits.
 
 **Aim to use up to 90% fewer AI tokens than having an agent design accounting from scratch. Own your code. Own your books.**
@@ -68,7 +70,7 @@ Needs: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, 
 
 ## Notes
 
-- Source documentation is in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap, then a Vietnamese edition of this kit.
+- Source documentation is in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
 - Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
 - This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
 
