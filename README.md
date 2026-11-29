@@ -1,0 +1,77 @@
+# OpenSilk Accounting Kit
+
+### Build accounting software with your AI agent. Start from a real ledger, not from debits and credits.
+
+**Aim to use up to 90% fewer AI tokens than having an agent design accounting from scratch. Own your code. Own your books.**
+
+Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic.
+
+> **Design target, not a measured result.** "Up to 90%" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+
+## The four rules the kernel enforces
+
+1. **No valid business document, no journal entry.** Every entry traces to its source document and version.
+2. **Append-only ledger.** Mistakes are fixed by adjusting or reversing documents; history stays.
+3. **One posting gate.** UI, POS, API, modules and AI all go through the kernel.
+4. **The accountant owns account mapping.** Apps send document types and catalog codes; they never pick accounts.
+
+## What your agent reuses
+
+| Capability | Source (pinned) | Status |
+| --- | --- | --- |
+| Posting gate: submit, preflight, dry-run posting | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | available |
+| Accountant-owned posting rules | open-ketoan | available |
+| Integration guides: POS, online shop, CRM, purchasing, inventory, assets | open-ketoan | available |
+| Every rejection has a code, a fix and a legal basis | open-ketoan | available |
+| Lifecycle check: purchase → stock → sale → cost → P&L → close | open-ketoan | partial (monthly average cost; FIFO on the roadmap) |
+| Item master, presets, MCP for AI assistants, fixed assets, modules | open-ketoan | partial |
+| Manufacturing costing | open-ketoan | planned (gate not open) |
+| Modules, documents, identities | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | partial |
+
+Exact status, limits and files to read: [`opensilk.json`](opensilk.json).
+
+> **Jurisdiction.** The kernel ships **Vietnamese** accounting rule packs. For other countries, charts of accounts, tax and e-invoice rule packs do not exist yet; the agent will tell you so instead of inventing them. Contributions of rule packs are welcome.
+
+## Two ways to use it
+
+- **Build your accounting system**: your project is a clone of open-ketoan at the pinned commit, extended with modules.
+- **Connect an app**: your POS, shop, CRM or warehouse app posts documents to a running open-ketoan server and reads balances back.
+
+## Quick start
+
+Requires Node ≥ 22.12 and git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-accounting-kit.git
+cd opensilk-accounting-kit
+node tools/opensilk.mjs install-skill --project ../my-shop
+node tools/opensilk.mjs plan --project ../my-shop --need shop-to-ledger,purchasing-inventory
+```
+
+Then ask your agent in `my-shop`:
+
+```text
+Use the opensilk-accounting skill to post our online orders, refunds and supplier
+purchases to the ledger. Plan first, ask before installing or changing anything,
+and only report done when the kernel's checks pass.
+```
+
+| Command | Does |
+| --- | --- |
+| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
+| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
+| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
+| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
+| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+
+Needs: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, `purchasing-inventory`, `fixed-assets`, `accounting-module`, `ai-assistant`, `manufacturing`.
+
+## Notes
+
+- Source documentation is in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap, then a Vietnamese edition of this kit.
+- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+- This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
+
+## License
+
+This kit (docs, skills, tools) is [MIT](LICENSE). The pinned sources (open-silk, open-ketoan) are GPL-2.0-or-later; an application that bundles or links them must comply with the GPL. Check each source's LICENSE at the pinned commit.

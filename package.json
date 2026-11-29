@@ -1,0 +1,17 @@
+{
+  "name": "opensilk-accounting-kit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenSilk Accounting Kit — build accounting software, or post any app to a real ledger",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "opensilk": "./tools/opensilk.mjs"
+  },
+  "scripts": {
+    "test": "node --test tools/opensilk.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}
