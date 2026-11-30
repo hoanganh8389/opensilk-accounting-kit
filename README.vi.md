@@ -7,21 +7,20 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Bắt đầu với 90% nền móng chung đã sẵn.
-> - Giảm tới 90% token AI tiêu thụ.
+> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
-> <sub>Các con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### Làm phần mềm kế toán cùng agent AI. Bắt đầu từ một sổ cái thật, không phải từ Nợ / Có.
 
-**Hướng tới giảm tới 90% token AI so với để AI tự thiết kế kế toán từ đầu. Code của bạn. Sổ sách của bạn.**
+**Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Sổ sách của bạn.
 
 Kế toán là chỗ code sinh tự động sai mà không ai thấy: định khoản nhầm tài khoản, sửa bút toán đã ghi, một hoá đơn bán ghi hai lần. OpenSilk Accounting Kit chỉ cho Claude Code, Cursor, Codex, Gemini CLI và các agent khác tới một lõi kế toán đã ghim, đã thi hành sẵn các nguyên tắc ghi sổ. Agent viết phần tích hợp và màn nghiệp vụ, không bao giờ tự viết logic ghi sổ.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "Tới 90%" là mục tiêu cho quy trình tương đương khi sổ cái, quy tắc định khoản và bộ kiểm được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** "90% công việc đã hoàn tất" là mục tiêu cho quy trình tương đương khi sổ cái, quy tắc định khoản và bộ kiểm được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Bốn nguyên tắc lõi thi hành
 
