@@ -7,21 +7,20 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Start with 90% of the common foundation ready.
-> - Reduce AI token consumption by up to 90%.
+> - Build business software with 90% of the work already done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
-> <sub>The 90% figures are design targets, not measured results. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
+> <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
 ### Build accounting software with your AI agent. Start from a real ledger, not from debits and credits.
 
-**Aim to use up to 90% fewer AI tokens than having an agent design accounting from scratch. Own your code. Own your books.**
+**Build business software with 90% of the work already done. Just add your business document.** Own your code. Own your books.
 
 Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic.
 
-> **Design target, not a measured result.** "Up to 90%" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+> **Design target, not a measured result.** "90% of the work already done" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
 
 ## The four rules the kernel enforces
 
