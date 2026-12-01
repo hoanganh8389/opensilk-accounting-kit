@@ -7,7 +7,7 @@
 >
 > Mỗi lần vibe-code một ứng dụng doanh nghiệp, AI lại dựng lại dữ liệu gốc, luồng chứng từ, phân quyền, cấu trúc cơ sở dữ liệu và tích hợp. Nếu phần lớn nền móng đó đã có sẵn thì sao?
 >
-> - Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
+> - Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.
 > - Dồn AI vào nghiệp vụ riêng của bạn.
 > - Làm chủ mã nguồn và dữ liệu.
 >
@@ -16,11 +16,11 @@
 
 ### Làm phần mềm kế toán cùng agent AI. Bắt đầu từ một sổ cái thật, không phải từ Nợ / Có.
 
-**Viết phần mềm doanh nghiệp với 90% công việc đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Sổ sách của bạn.
+**Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Sổ sách của bạn.
 
 Kế toán là chỗ code sinh tự động sai mà không ai thấy: định khoản nhầm tài khoản, sửa bút toán đã ghi, một hoá đơn bán ghi hai lần. OpenSilk Accounting Kit chỉ cho Claude Code, Cursor, Codex, Gemini CLI và các agent khác tới một lõi kế toán đã ghim, đã thi hành sẵn các nguyên tắc ghi sổ. Agent viết phần tích hợp và màn nghiệp vụ, không bao giờ tự viết logic ghi sổ.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "90% công việc đã hoàn tất" là mục tiêu cho quy trình tương đương khi sổ cái, quy tắc định khoản và bộ kiểm được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+> **Mục tiêu thiết kế, chưa phải số đo.** "Bắt đầu với 90% đã hoàn tất" là mục tiêu cho quy trình tương đương khi sổ cái, quy tắc định khoản và bộ kiểm được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
 
 ## Bốn nguyên tắc lõi thi hành
 
@@ -120,7 +120,7 @@ Kit này (tài liệu, skill, công cụ) dùng [MIT](LICENSE). Các nguồn đ�
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Viết phần mềm với 90% công việc đã hoàn thành.**
+**Bắt đầu với 90% đã hoàn tất.**
 
 Một tài liệu nghiệp vụ. Một ứng dụng. 10 phút.
 

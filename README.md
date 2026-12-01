@@ -7,7 +7,7 @@
 >
 > Every time we vibe-code a business application, AI tends to rebuild master data, document workflows, permissions, database structures and integrations. What if most of that foundation was already available?
 >
-> - Build business software with 90% of the work already done. Just add your business document.
+> - Start with 90% done. Just add your business document.
 > - Focus AI on your unique business logic.
 > - Own your code and your data.
 >
@@ -16,11 +16,11 @@
 
 ### Build accounting software with your AI agent. Start from a real ledger, not from debits and credits.
 
-**Build business software with 90% of the work already done. Just add your business document.** Own your code. Own your books.
+**Start with 90% done. Just add your business document.** Own your code. Own your books.
 
 Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic.
 
-> **Design target, not a measured result.** "90% of the work already done" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
 
 ## The four rules the kernel enforces
 
@@ -121,7 +121,7 @@ This kit (docs, skills, tools) is [MIT](LICENSE). The pinned sources (open-silk,
 
 ## [Clone Everything](https://github.com/hoanganh8389/clone-everything)
 
-**Build business software with 90% of the work already done.**
+**Start with 90% done.**
 
 One Business Document. One App. 10 Minutes.
 
