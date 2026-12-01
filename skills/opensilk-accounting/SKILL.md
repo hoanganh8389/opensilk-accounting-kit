@@ -21,6 +21,8 @@ Map the request to needs in `<kit>/opensilk.json`: `accounting-system`, `pos-to-
 - **A. Accounting system**: the user's accounting software *is* an open-ketoan clone, extended with modules.
 - **B. Connect an app**: the user's app sends documents to a running open-ketoan server.
 
+For a retail POS on path B: **open-kiot** (https://github.com/hoanganh8389/open-kiot) is the planned retail POS for store chains, built on open-silk to work with open-ketoan and open-cake. It is at P0: research and proposed ADRs, no code yet, and it is not pinned in `opensilk.json`. Do not install it or call its APIs; say it is planned. Its proposed rules can guide a POS you build now, quoted as proposals: the till keeps selling when accounting is offline (sale, payment, stock move and outbox in one transaction, the document goes to open-ketoan after commit), one idempotency key per cashier action, a stable `docKey@version`, money never in floats. Read `docs/research/02-retail-business-canon.md` and `docs/adr/` there.
+
 Check the jurisdiction. The kernel ships **Vietnamese** rule packs only; for other countries say so before planning (see `customWork`).
 
 ## 2. Plan
