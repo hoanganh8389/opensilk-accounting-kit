@@ -14,83 +14,43 @@
 > <sub>The 90% figure is a design target, not a measured result. Actual results depend on scope and implementation. Proof: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
-### Build accounting software with your AI agent. Start from a real ledger, not from debits and credits.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 1: opening that talks to developers, no aside next to the slogan -->
+### Build accounting software with AI. Start from a real ledger, not from debits and credits.
 
 **Start with 90% done. Just add your business document.** Own your code. Own your books.
 
-Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic.
+Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic. You keep control of the books, you save the time and tokens of reinventing a ledger, and you ship your POS, shop or accounting app on code you own.
 
-> **Design target, not a measured result.** "Start with 90% done" is the goal for comparable workflows where the ledger, posting rules and checks are reused. We will publish reproducible benchmarks; until then, treat it as a target.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
+## The pain, and why Dual Trust
 
-## The four rules the kernel enforces
+AI can build a sales app very fast. But an app that runs is not necessarily correct about stock, debt, cost of goods and profit. In accounting that gap is expensive: a posting the AI invented looks fine until month-end close, when stock, payables and profit no longer reconcile.
 
-1. **No valid business document, no journal entry.** Every entry traces to its source document and version.
-2. **Append-only ledger.** Mistakes are fixed by adjusting or reversing documents; history stays.
-3. **One posting gate.** UI, POS, API, modules and AI all go through the kernel.
-4. **The accountant owns account mapping.** Apps send document types and catalog codes; they never pick accounts.
+OpenSilk answers with two standards you can read and run, not a promise:
 
-## What your agent reuses
-
-| Capability | Source (pinned) | Status |
-| --- | --- | --- |
-| Posting gate: submit, preflight, dry-run posting | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | available |
-| Accountant-owned posting rules | open-ketoan | available |
-| Integration guides: POS, online shop, CRM, purchasing, inventory, assets | open-ketoan | available |
-| Every rejection has a code, a fix and a legal basis | open-ketoan | available |
-| Lifecycle check: purchase → stock → sale → cost → P&L → close | open-ketoan | partial (monthly average cost; FIFO on the roadmap) |
-| Item master, presets, MCP for AI assistants, fixed assets, modules | open-ketoan | partial |
-| Manufacturing costing | open-ketoan | planned (gate not open) |
-| Modules, documents, identities | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | partial |
-
-Exact status, limits and files to read: [`opensilk.json`](opensilk.json).
-
-> **Jurisdiction.** The kernel ships **Vietnamese** accounting rule packs. For other countries, charts of accounts, tax and e-invoice rule packs do not exist yet; the agent will tell you so instead of inventing them. Contributions of rule packs are welcome.
-
-## Two ways to use it
-
-- **Build your accounting system**: your project is a clone of open-ketoan at the pinned commit, extended with modules.
-- **Connect an app**: your POS, shop, CRM or warehouse app posts documents to a running open-ketoan server and reads balances back.
-
-## Quick start
-
-Requires Node ≥ 22.12 and git.
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-accounting-kit.git
-cd opensilk-accounting-kit
-node tools/opensilk.mjs install-skill --project ../my-shop
-node tools/opensilk.mjs plan --project ../my-shop --need shop-to-ledger,purchasing-inventory
-```
-
-Then ask your agent in `my-shop`:
-
-```text
-Use the opensilk-accounting skill to post our online orders, refunds and supplier
-purchases to the ledger. Plan first, ask before installing or changing anything,
-and only report done when the kernel's checks pass.
-```
-
-| Command | Does |
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
-| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
-| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
-| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
-| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
-| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+| Security | Business standards |
+| Data integrity | Correct stock figures |
+| Permissions | Correct revenue and expenses |
+| Transaction safety | Document traceability |
+| Upgradability | Ledger reconciliation |
+| System recovery | Accounting controls |
+| SelfCheck & SelfFix | Basis for tax reports |
 
-Needs: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, `purchasing-inventory`, `fixed-assets`, `accounting-module`, `ai-assistant`, `manufacturing`.
+Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). The accounting side, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), still has trust status `unverified` in its `docs/geo.json`, so an app built with this kit is "built on" these foundations; it cannot claim Dual Trust yet.
 
-## Notes
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
+## Numbers
 
-- Source documentation is in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
-- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
+Measured:
 
-## FAQ
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- **256** automated test files in open-silk (2026-12-07).
+- **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
+- Token and time comparisons: **no benchmark runs published yet**. Method and tasks: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-### How do I build a POS system with Claude Code that posts to accounting?
-
-Plan with `--need pos-to-ledger`. To build a POS system with Claude Code here, the agent sends sale and refund documents to the kernel's posting gate; the kernel picks accounts from the accountant's rules and refuses duplicates.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -116,6 +76,62 @@ Plan with `--need pos-to-ledger`. To build a POS system with Claude Code here, t
 <sub>These are R&D targets, not measured results; baselines are being measured. Live status, evidence and all 59 metrics: [OpenSilk Agent Adoption Scoreboard](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.md) · strategy: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 4: quick start, commands verified in tools/opensilk.mjs -->
+## Quick start
+
+You need Node ≥ 22.12 and git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-accounting-kit.git && cd opensilk-accounting-kit
+node tools/opensilk.mjs install-skill --project ../my-shop
+node tools/opensilk.mjs plan --project ../my-shop --need shop-to-ledger,purchasing-inventory
+```
+
+Then ask your agent in `my-shop`. Try this prompt:
+
+```text
+Use the opensilk-accounting skill to post our online orders, refunds and supplier
+purchases to the ledger. Plan first, ask before installing or changing anything,
+and only report done when the kernel's checks pass.
+```
+
+Two ways to use it: **build your accounting system** (your project is a clone of open-ketoan at the pinned commit, extended with modules), or **connect an app** (your POS, shop, CRM or warehouse app posts documents to a running open-ketoan server and reads balances back).
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 5: pillars with real status from opensilk.json -->
+## What is already in place
+
+The kernel enforces four rules: no valid business document, no journal entry; an append-only ledger (fix by adjusting or reversing documents); one posting gate for UI, POS, API, modules and AI; and the accountant owns account mapping (apps send document types and catalog codes, never accounts).
+
+| Capability | Source (pinned) | Status |
+| --- | --- | --- |
+| Posting gate: submit, preflight, dry-run posting | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) `v0.1.0` | available |
+| Accountant-owned posting rules | open-ketoan | available |
+| Integration guides: POS (with a runnable sample), online shop, CRM, purchasing, inventory, assets | open-ketoan | available |
+| Every rejection has a code, a fix and a legal basis | open-ketoan | available |
+| Six accounting standards every integration must meet (C1–C6) | open-ketoan | partial |
+| Lifecycle check: purchase → stock → sale → cost → P&L → close | open-ketoan | partial (monthly average cost; FIFO on the roadmap) |
+| Item master, presets, MCP for AI assistants, fixed assets, modules | open-ketoan | partial |
+| Manufacturing costing | open-ketoan | planned (gate not open) |
+| Modules, documents, identities | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | partial |
+| Kit helper `tools/opensilk.mjs` and skill [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | this repo | shipped |
+
+Exact status, limits and files to read: [`opensilk.json`](opensilk.json).
+
+> **Jurisdiction.** The kernel ships **Vietnamese** accounting rule packs. For other countries, charts of accounts, tax and e-invoice rule packs do not exist yet; the agent will tell you so instead of inventing them. Contributions of rule packs are welcome.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills with "use it when" + sample -->
+## Skills, and when to use them
+
+| Skill | Use it when… | Try |
+| --- | --- | --- |
+| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) (this kit) | you want accounting software, or to post a POS / shop / CRM to a real ledger | `node tools/opensilk.mjs install-skill --project ../my-shop`, then the prompt above |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | you have a one-page business document and want a simple app from it | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | your process lives in an Excel workbook | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | all you have is screenshots of the software you use today | `npx skills add hoanganh8389/screenshot-to-anything` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | you want every OpenSilk skill in one install, or the Claude Code plugin marketplace | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+
+Sample prompt once a skill is installed: *"Turn our order form in ./orders.xlsx into an app with the excel-to-anything skill. Read the workbook only."*
+
 <!-- opensilk:ecosystem:start -->
 ## OpenSilk ecosystem
 
@@ -138,6 +154,32 @@ Plan with `--need pos-to-ledger`. To build a POS system with Claude Code here, t
 
 _Build less infrastructure. Build more business. Own your code. Own your data._
 <!-- opensilk:ecosystem:end -->
+
+## Reference
+
+### Commands
+
+| Command | Does |
+| --- | --- |
+| `plan --need a,b` | read-only: reuse vs not-yet-available vs custom work vs blockers |
+| `fetch [--dry-run]` | vendor each pinned source read-only into `.opensilk/<id>` |
+| `deps --need a,b` | pinned `@bizcity/*` release URLs for `package.json` |
+| `verify` | pinned commits, no local edits, registry paths, pinned deps, Node version |
+| `install-skill` | copy the skill into `.claude/skills/` and `.agents/skills/` |
+
+Needs: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, `purchasing-inventory`, `fixed-assets`, `accounting-module`, `ai-assistant`, `manufacturing`.
+
+### Notes
+
+- Source documentation is in Vietnamese; agents read it fine and answer in your language. English source docs are on the roadmap.
+- Sibling kits: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+- This kit does not give accounting, tax or legal advice. Have an accountant review posting rules and reports before production use.
+
+### FAQ
+
+#### How do I build a POS system with Claude Code that posts to accounting?
+
+Plan with `--need pos-to-ledger`. To build a POS system with Claude Code here, the agent sends sale and refund documents to the kernel's posting gate; the kernel picks accounts from the accountant's rules and refuses duplicates.
 
 ## License
 
