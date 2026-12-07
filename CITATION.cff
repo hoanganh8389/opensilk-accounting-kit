@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: If you use or cite OpenSilk Accounting Kit, please cite it as below.
+title: "OpenSilk Accounting Kit"
+abstract: "Starter kit for coding agents to build accounting software, or post any app to a real double-entry ledger in Open-Kế Toán."
+authors:
+  - name: "Johnny Chu - Chu Hoàng Anh"
+license: MIT
+repository-code: "https://github.com/hoanganh8389/opensilk-accounting-kit"
+version: "0.1.0"
+date-released: "2026-12-08"

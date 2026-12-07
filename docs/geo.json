@@ -1,0 +1,42 @@
+{
+  "$schema": "https://github.com/hoanganh8389/opensilk-growth/blob/main/schema/geo-manifest.schema.json",
+  "schema": "opensilk_geo@1",
+  "entity_id": "opensilk-accounting-kit",
+  "derived_from": null,
+  "kind": "kit",
+  "name": "OpenSilk Accounting Kit",
+  "summary": {
+    "en": "Starter kit for coding agents to build accounting software, or post any app to a real double-entry ledger in Open-Kế Toán.",
+    "vi": "Bộ khởi tạo cho coding agent xây phần mềm kế toán, hoặc cho bất kỳ app nào ghi sổ kép thật trong Open-Kế Toán."
+  },
+  "domain": "accounting",
+  "intents": [
+    "build-accounting-software-with-ai",
+    "post-pos-sales-to-ledger",
+    "agent-skills"
+  ],
+  "foundations": [
+    {
+      "entity_id": "opensilk",
+      "version": null
+    }
+  ],
+  "trust": {
+    "standard": null,
+    "status": "unverified",
+    "evidence_ref": null,
+    "scope": []
+  },
+  "visibility": "public",
+  "keywords": [
+    "build accounting software with AI",
+    "double-entry bookkeeping"
+  ],
+  "author": "Johnny Chu - Chu Hoàng Anh",
+  "support": {
+    "repository": "hoanganh8389/open-silk",
+    "surfaces": [
+      "readme"
+    ]
+  }
+}
