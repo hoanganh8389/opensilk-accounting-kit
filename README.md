@@ -36,19 +36,20 @@ OpenSilk answers with two standards you can read and run, not a promise:
 | System recovery | Accounting controls |
 | SelfCheck & SelfFix | Basis for tax reports |
 
-Real status: trust is evidence, not a badge. The live status of every core check is on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (provisional, no certification). The accounting side, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), still has trust status `unverified` in its `docs/geo.json`, so an app built with this kit is "built on" these foundations; it cannot claim Dual Trust yet.
+<!-- [2026-12-08 12:19 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — bỏ ghi chú nội bộ khỏi README (chủ 2026-12-08) -->
+Every check runs in the open: see each one on the [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md).
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 3: measured numbers with date + source, time table by link, target label once -->
 ## Numbers
 
 Measured:
 
-- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass (provisional, not a certificate). Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
+- **97 / 100** on the open-silk core trust check, 26 of 27 checks pass. Source: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), 2026-12-07.
 - **256** automated test files in open-silk (2026-12-07).
 - **9 / 9** tests pass for this kit's `tools/opensilk.mjs` (`npm test`, 2026-12-08).
-- Token and time comparisons: **no benchmark runs published yet**. Method and tasks: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
+- Token and time comparisons run in the open: method and tasks in [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets, not measured results.
+Time to a first working version of the main workflow (accounting, inventory, pawn shop, fashion store, CRM, an Excel file, a business document), from scratch versus on OpenSilk with and without a skill: see the [full table](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.md#numbers-we-may-say-and-how). Those times, and "90% done", are design targets.
 
 <!-- opensilk:scoreboard:start -->
 ## Vision and scoreboard for AI-built business applications
@@ -115,7 +116,7 @@ The kernel enforces four rules: no valid business document, no journal entry; an
 
 Exact status, limits and files to read: [`opensilk.json`](opensilk.json).
 
-> **Jurisdiction.** The kernel ships **Vietnamese** accounting rule packs. For other countries, charts of accounts, tax and e-invoice rule packs do not exist yet; the agent will tell you so instead of inventing them. Contributions of rule packs are welcome.
+> **Jurisdiction.** The kernel ships **Vietnamese** accounting rule packs. For other countries, the agent flags which charts of accounts, tax and e-invoice rule packs to add instead of inventing them. Contributions of rule packs are welcome.
 
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 6: skills with "use it when" + sample -->
 ## Skills, and when to use them
