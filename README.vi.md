@@ -10,86 +10,45 @@
 > - Bắt đầu với 90% đã hoàn tất. Xây dựng với Dual Trust.
 > - AI không cần xây lại nền móng. Con người không cần trở thành chuyên gia kỹ thuật. Cả hai tập trung vào nghiệp vụ.
 > - Làm chủ mã nguồn và dữ liệu.
->
-> <sub>Con số 90% là mục tiêu thiết kế, chưa phải kết quả đo. Bằng chứng: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).</sub>
 <!-- opensilk:value:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 1: mở đầu nói với anh em dev, không chú thích cạnh khẩu hiệu -->
 ### Làm phần mềm kế toán cùng agent AI. Bắt đầu từ một sổ cái thật, không phải từ Nợ / Có.
 
 **Bắt đầu với 90% đã hoàn tất, chỉ cần bổ sung thêm tài liệu nghiệp vụ.** Code của bạn. Sổ sách của bạn.
 
-Kế toán là chỗ code sinh tự động sai mà không ai thấy: định khoản nhầm tài khoản, sửa bút toán đã ghi, một hoá đơn bán ghi hai lần. OpenSilk Accounting Kit chỉ cho Claude Code, Cursor, Codex, Gemini CLI và các agent khác tới một lõi kế toán đã ghim, đã thi hành sẵn các nguyên tắc ghi sổ. Agent viết phần tích hợp và màn nghiệp vụ, không bao giờ tự viết logic ghi sổ.
+Kế toán là chỗ code sinh tự động sai mà không ai thấy: định khoản nhầm tài khoản, sửa bút toán đã ghi, một hoá đơn bán ghi hai lần. OpenSilk Accounting Kit chỉ cho agent của anh em (Claude Code, Cursor, Codex, Gemini CLI) tới một lõi kế toán đã ghim, đã thi hành sẵn các nguyên tắc ghi sổ. Agent viết phần tích hợp và màn nghiệp vụ, không bao giờ tự viết logic ghi sổ. Anh em giữ quyền với sổ sách, đỡ tốn thời gian và token dựng lại sổ cái, và đóng gói nhanh app POS, shop hay kế toán trên mã của mình.
 
-> **Mục tiêu thiết kế, chưa phải số đo.** "Bắt đầu với 90% đã hoàn tất" là mục tiêu cho quy trình tương đương khi sổ cái, quy tắc định khoản và bộ kiểm được dùng lại. Chúng tôi sẽ công bố benchmark có thể chạy lại.
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
+## Nỗi đau, và vì sao cần Dual Trust
 
-## Bốn nguyên tắc lõi thi hành
+AI hiện nay có thể tạo ra một ứng dụng bán hàng rất nhanh. Nhưng ứng dụng chạy được chưa chắc đã tính đúng tồn kho, công nợ, giá vốn và lợi nhuận. Ở kế toán, khoảng trống đó đắt: một bút toán AI tự nghĩ ra nhìn thì ổn, tới cuối tháng khoá sổ mới thấy tồn kho, công nợ và lãi lỗ không khớp.
 
-1. **Không có chứng từ hợp lệ thì không có bút toán.** Mọi bút toán truy được về chứng từ nguồn và phiên bản.
-2. **Sổ cái chỉ thêm.** Sai thì điều chỉnh hoặc đảo bằng chứng từ; lịch sử giữ nguyên.
-3. **Một cửa ghi sổ.** Giao diện, POS, API, module hay AI đều đi qua lõi kế toán.
-4. **Kế toán sở hữu cấu hình định khoản.** App gửi loại chứng từ và mã danh mục, không tự chọn tài khoản.
+OpenSilk trả lời bằng hai bộ chuẩn đọc được, chạy kiểm được, không phải lời hứa:
 
-## Agent dùng lại những gì
-
-| Năng lực | Nguồn (đã ghim) | Trạng thái |
-| --- | --- | --- |
-| Cửa ghi sổ: nộp chứng từ, tiền kiểm, định khoản thử | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | có |
-| Quy tắc định khoản do kế toán cấu hình | open-ketoan | có |
-| Hướng dẫn tích hợp: POS, bán online, CRM, mua hàng, kho, tài sản | open-ketoan | có |
-| Mọi lần từ chối đều có mã, cách sửa và căn cứ pháp lý | open-ketoan | có |
-| Kiểm vòng đời: mua → kho → bán → giá vốn → lãi lỗ → khoá kỳ | open-ketoan | một phần (giá vốn bình quân tháng; FIFO trong lộ trình) |
-| Danh mục hàng hoá, bộ cấu hình theo ngành, MCP cho trợ lý AI, tài sản cố định, module | open-ketoan | một phần |
-| Tính giá thành sản xuất | open-ketoan | kế hoạch (cổng chưa mở) |
-| Module, chứng từ, định danh | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | một phần |
-
-Trạng thái, giới hạn và tệp cần đọc: [`opensilk.json`](opensilk.json).
-
-> **Phạm vi pháp lý.** Lõi có sẵn bộ luật kế toán **Việt Nam**. Bộ luật này viết cho doanh nghiệp Việt Nam; với nước khác, hệ thống tài khoản, thuế và hoá đơn điện tử chưa có, agent sẽ nói rõ thay vì tự chế.
-
-## Hai cách dùng
-
-- **Làm phần mềm kế toán của bạn**: dự án là một bản clone open-ketoan ở commit đã ghim, mở rộng bằng module.
-- **Nối một app vào sổ**: POS, shop, CRM hay app kho gửi chứng từ tới máy chủ open-ketoan đang chạy và đọc công nợ, tồn kho từ đó.
-
-## Bắt đầu nhanh
-
-Cần Node ≥ 22.12 và git.
-
-```bash
-git clone https://github.com/hoanganh8389/opensilk-accounting-kit.git
-cd opensilk-accounting-kit
-node tools/opensilk.mjs install-skill --project ../shop-cua-toi
-node tools/opensilk.mjs plan --project ../shop-cua-toi --need shop-to-ledger,purchasing-inventory
-```
-
-Mở `shop-cua-toi` bằng agent và nói:
-
-```text
-Dùng skill opensilk-accounting để ghi sổ đơn bán online, hàng trả lại và phiếu nhập
-mua của nhà cung cấp. Lập kế hoạch trước, hỏi trước khi cài hay sửa gì, và chỉ báo
-xong khi bộ kiểm của lõi kế toán ra PASS.
-```
-
-| Lệnh | Làm gì |
+| Technical Trust — OpenSilk Core | Business Trust — Business Specs + Open-Kế Toán |
 | --- | --- |
-| `plan --need a,b` | chỉ đọc: dùng lại / chưa có / tự viết / vướng |
-| `fetch [--dry-run]` | chép từng nguồn đã ghim vào `.opensilk/<id>`, chỉ đọc |
-| `deps --need a,b` | URL gói `@bizcity/*` đã ghim cho `package.json` |
-| `verify` | đúng commit, không sửa nguồn, đủ tệp, gói đúng bản, Node |
-| `install-skill` | chép skill vào `.claude/skills/` và `.agents/skills/` |
+| Bảo mật | Chuẩn nghiệp vụ |
+| Toàn vẹn dữ liệu | Đúng số liệu tồn kho |
+| Phân quyền | Đúng doanh thu, chi phí |
+| An toàn giao dịch | Truy vết chứng từ |
+| Khả năng nâng cấp | Đối soát sổ sách |
+| Khôi phục hệ thống | Kiểm soát kế toán |
+| SelfCheck & SelfFix | Căn cứ báo cáo thuế |
 
-Nhu cầu: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, `purchasing-inventory`, `fixed-assets`, `accounting-module`, `ai-assistant`, `manufacturing`.
+Trạng thái thật: niềm tin là bằng chứng, không phải huy hiệu. Trạng thái sống của từng phép kiểm lõi nằm ở [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md) (tạm, không cấp chứng nhận). Phía kế toán, [open-ketoan](https://github.com/hoanganh8389/open-ketoan), vẫn để trạng thái tin cậy `unverified` trong `docs/geo.json`, nên app làm bằng kit này là app "xây trên" hai nền đó, chưa được tuyên bố Dual Trust.
 
-## Ghi chú
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 3: số đo có ngày + nguồn, bảng thời gian qua liên kết, nhãn mục tiêu một lần -->
+## Con số
 
-- Kit anh em: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
-- Kit không thay lời khuyên kế toán, thuế hay pháp lý. Nhờ kế toán rà quy tắc định khoản và báo cáo trước khi dùng thật.
+Đã đo:
 
-## Câu hỏi thường gặp
+- **97 / 100** điểm kiểm tra tin cậy của lõi open-silk, đạt 26 / 27 phép kiểm (tạm tính, chưa phải chứng nhận). Nguồn: [Trust Scoreboard](https://github.com/hoanganh8389/open-silk/blob/main/docs/trust/TRUST-SCOREBOARD.md), ngày 2026-12-07.
+- **256** tệp kiểm thử tự động trong open-silk (2026-12-07).
+- **9 / 9** bài test của `tools/opensilk.mjs` trong kit này đạt (`npm test`, 2026-12-08).
+- So sánh token và thời gian: **chưa công bố lượt chạy benchmark nào**. Phương pháp và đề bài: [opensilk-benchmarks](https://github.com/hoanganh8389/opensilk-benchmarks).
 
-### Làm POS bằng Claude Code mà ghi sổ kế toán đúng thế nào?
-
-Lập kế hoạch với `--need pos-to-ledger`. Agent gửi chứng từ bán và trả hàng qua cổng ghi sổ của lõi; lõi chọn tài khoản theo quy tắc của kế toán và chặn ghi trùng.
+Thời gian ra bản chạy được đầu tiên của luồng chính (kế toán, kho, cầm đồ, thời trang, CRM, một file Excel, một tài liệu nghiệp vụ), làm từ đầu so với làm trên OpenSilk có và không có skill: xem [bảng đầy đủ](https://github.com/hoanganh8389/opensilk-growth/blob/main/docs/POSITIONING.vi.md#con-số-được-nói-và-cách-nói). Các mốc thời gian đó, và "90% đã hoàn tất", là mục tiêu thiết kế, chưa phải kết quả đo.
 
 <!-- opensilk:scoreboard:start -->
 ## Tầm nhìn và bảng chỉ số cho ứng dụng doanh nghiệp do AI xây dựng
@@ -115,6 +74,62 @@ Lập kế hoạch với `--need pos-to-ledger`. Agent gửi chứng từ bán v
 <sub>Đây là mục tiêu R&D, chưa phải kết quả đo; baseline đang được đo. Trạng thái sống, bằng chứng và cả 59 chỉ số: [Bảng chỉ số áp dụng OpenSilk](https://github.com/hoanganh8389/opensilk-growth/blob/main/reports/scoreboard.vi.md) · chiến lược: [Bizcity Agent-Centric](https://github.com/hoanganh8389/bizcity-platform/blob/main/docs/strategy/BIZCITY-AGENT-CENTRIC-STRATEGY.md).</sub>
 <!-- opensilk:scoreboard:end -->
 
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 4: cài nhanh, lệnh có thật trong tools/opensilk.mjs -->
+## Cài nhanh
+
+Cần Node ≥ 22.12 và git.
+
+```bash
+git clone https://github.com/hoanganh8389/opensilk-accounting-kit.git && cd opensilk-accounting-kit
+node tools/opensilk.mjs install-skill --project ../shop-cua-toi
+node tools/opensilk.mjs plan --project ../shop-cua-toi --need shop-to-ledger,purchasing-inventory
+```
+
+Mở `shop-cua-toi` bằng agent và thử prompt này:
+
+```text
+Dùng skill opensilk-accounting để ghi sổ đơn bán online, hàng trả lại và phiếu nhập
+mua của nhà cung cấp. Lập kế hoạch trước, hỏi trước khi cài hay sửa gì, và chỉ báo
+xong khi bộ kiểm của lõi kế toán ra PASS.
+```
+
+Hai cách dùng: **làm phần mềm kế toán của anh em** (dự án là một bản clone open-ketoan ở commit đã ghim, mở rộng bằng module), hoặc **nối một app vào sổ** (POS, shop, CRM hay app kho gửi chứng từ tới máy chủ open-ketoan đang chạy và đọc công nợ, tồn kho từ đó).
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 5: trụ cột có trạng thái thật theo opensilk.json -->
+## Những gì đã có
+
+Lõi thi hành bốn nguyên tắc: không có chứng từ hợp lệ thì không có bút toán; sổ cái chỉ thêm (sai thì điều chỉnh hoặc đảo bằng chứng từ); một cửa ghi sổ cho giao diện, POS, API, module và AI; kế toán sở hữu cấu hình định khoản (app gửi loại chứng từ và mã danh mục, không tự chọn tài khoản).
+
+| Năng lực | Nguồn (đã ghim) | Trạng thái |
+| --- | --- | --- |
+| Cửa ghi sổ: nộp chứng từ, tiền kiểm, định khoản thử | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) `v0.1.0` | có |
+| Quy tắc định khoản do kế toán cấu hình | open-ketoan | có |
+| Hướng dẫn tích hợp: POS (kèm mẫu chạy được), bán online, CRM, mua hàng, kho, tài sản | open-ketoan | có |
+| Mọi lần từ chối đều có mã, cách sửa và căn cứ pháp lý | open-ketoan | có |
+| Sáu chuẩn kế toán mọi tích hợp phải đạt (C1–C6) | open-ketoan | một phần |
+| Kiểm vòng đời: mua → kho → bán → giá vốn → lãi lỗ → khoá kỳ | open-ketoan | một phần (giá vốn bình quân tháng; FIFO trong lộ trình) |
+| Danh mục hàng hoá, bộ cấu hình theo ngành, MCP cho trợ lý AI, tài sản cố định, module | open-ketoan | một phần |
+| Tính giá thành sản xuất | open-ketoan | kế hoạch (cổng chưa mở) |
+| Module, chứng từ, định danh | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | một phần |
+| Công cụ `tools/opensilk.mjs` và skill [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | repo này | đã có |
+
+Trạng thái, giới hạn và tệp cần đọc: [`opensilk.json`](opensilk.json).
+
+> **Phạm vi pháp lý.** Lõi có sẵn bộ luật kế toán **Việt Nam**. Với nước khác, hệ thống tài khoản, thuế và hoá đơn điện tử chưa có, agent sẽ nói rõ thay vì tự chế.
+
+<!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 6: skill kèm "dùng khi" + ví dụ -->
+## Skill, và khi nào dùng
+
+| Skill | Dùng khi… | Thử |
+| --- | --- | --- |
+| [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) (kit này) | anh em cần phần mềm kế toán, hoặc ghi sổ POS / shop / CRM vào sổ cái thật | `node tools/opensilk.mjs install-skill --project ../shop-cua-toi`, rồi prompt ở trên |
+| [Clone Everything](https://github.com/hoanganh8389/clone-everything) | anh em có một trang tài liệu nghiệp vụ và muốn ra một app đơn giản | `npx skills add hoanganh8389/clone-everything` |
+| [Excel to Anything](https://github.com/hoanganh8389/excel-to-anything) | quy trình đang nằm trong một file Excel | `npx skills add hoanganh8389/excel-to-anything` |
+| [Screenshot to Anything](https://github.com/hoanganh8389/screenshot-to-anything) | anh em chỉ có ảnh chụp phần mềm đang dùng | `npx skills add hoanganh8389/screenshot-to-anything` |
+| [opensilk-skills](https://github.com/hoanganh8389/opensilk-skills) | muốn cài mọi skill OpenSilk một lần, hoặc dùng plugin marketplace của Claude Code | `npx skills add hoanganh8389/opensilk-skills --skill opensilk-start` |
+
+Ví dụ prompt sau khi cài skill: *"Biến mẫu đơn hàng trong ./don-hang.xlsx thành app bằng skill excel-to-anything. Chỉ đọc file Excel."*
+
 <!-- opensilk:ecosystem:start -->
 ## Hệ sinh thái OpenSilk
 
@@ -129,14 +144,40 @@ Lập kế hoạch với `--need pos-to-ledger`. Agent gửi chứng từ bán v
 | [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit) | CRM: một contact_id xuyên kênh, hộp thư |
 | [clone-everything](https://github.com/hoanganh8389/clone-everything) | Một tài liệu nghiệp vụ → một ứng dụng trong 10 phút |
 | [excel-to-anything](https://github.com/hoanganh8389/excel-to-anything) | Một file Excel → một ứng dụng chạy được |
+| [screenshot-to-anything](https://github.com/hoanganh8389/screenshot-to-anything) | Ảnh chụp phần mềm đang thuê → ứng dụng của bạn |
 | [vibe-to-production](https://github.com/hoanganh8389/vibe-to-production) | Ứng dụng bạn đã làm cùng AI → bằng chứng sẵn sàng đưa vào sử dụng |
 | [open-silk](https://github.com/hoanganh8389/open-silk) | Lõi `@bizcity/*`: dữ liệu gốc, chứng từ, đồng bộ |
 | [open-ketoan](https://github.com/hoanganh8389/open-ketoan) | Lõi kế toán (Việt Nam, sổ kép) |
 | [open-cake](https://github.com/hoanganh8389/open-cake) | Khung khách hàng (CRM web) |
-| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (P0: thiết kế, chưa có mã) |
+| [open-kiot](https://github.com/hoanganh8389/open-kiot) | POS bán lẻ cho chuỗi cửa hàng (đã có khung API, máy tính giá; màn bán hàng dự kiến) |
 
 _Bớt xây hạ tầng. Xây thêm nghiệp vụ. Làm chủ mã nguồn. Làm chủ dữ liệu._
 <!-- opensilk:ecosystem:end -->
+
+## Tham khảo
+
+### Các lệnh
+
+| Lệnh | Làm gì |
+| --- | --- |
+| `plan --need a,b` | chỉ đọc: dùng lại / chưa có / tự viết / vướng |
+| `fetch [--dry-run]` | chép từng nguồn đã ghim vào `.opensilk/<id>`, chỉ đọc |
+| `deps --need a,b` | URL gói `@bizcity/*` đã ghim cho `package.json` |
+| `verify` | đúng commit, không sửa nguồn, đủ tệp, gói đúng bản, Node |
+| `install-skill` | chép skill vào `.claude/skills/` và `.agents/skills/` |
+
+Nhu cầu: `accounting-system`, `pos-to-ledger`, `shop-to-ledger`, `crm-to-ledger`, `purchasing-inventory`, `fixed-assets`, `accounting-module`, `ai-assistant`, `manufacturing`.
+
+### Ghi chú
+
+- Kit anh em: [opensilk-agent-kit](https://github.com/hoanganh8389/opensilk-agent-kit), [opensilk-crm-kit](https://github.com/hoanganh8389/opensilk-crm-kit), [opensilk-erp-kit](https://github.com/hoanganh8389/opensilk-erp-kit).
+- Kit không thay lời khuyên kế toán, thuế hay pháp lý. Nhờ kế toán rà quy tắc định khoản và báo cáo trước khi dùng thật.
+
+### Câu hỏi thường gặp
+
+#### Làm POS bằng Claude Code mà ghi sổ kế toán đúng thế nào?
+
+Lập kế hoạch với `--need pos-to-ledger`. Agent gửi chứng từ bán và trả hàng qua cổng ghi sổ của lõi; lõi chọn tài khoản theo quy tắc của kế toán và chặn ghi trùng.
 
 ## Giấy phép
 
