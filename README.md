@@ -19,6 +19,9 @@
 
 Accounting is where generated code fails quietly: a wrong account, an edited entry, a sale posted twice. OpenSilk Accounting Kit points Claude Code, Cursor, Codex, Gemini CLI and other coding agents at a pinned accounting kernel that already enforces the rules, so the agent writes the integration and the business screens, never the bookkeeping logic. You keep control of the books, you save the time and tokens of reinventing a ledger, and you ship your POS, shop or accounting app on code you own.
 
+<!-- [2026-12-10 12:45 AM Johnny Chu - Chu Hoàng Anh] RETAIL-KEYWORDS — opensilk-growth registry/keywords.json: retail clusters for this repo (owner retail leadership positioning 2026-12-09) -->
+**For retail chains:** the kit is a shortcut to **retail accounting automation** and **order-to-ledger**: point your agent at a POS, shop or marketplace flow and it posts each sale, return and payment to the open-ketoan ledger instead of inventing one.
+
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — section 2: the pain + Dual Trust two-axis table, real status -->
 ## The pain, and why Dual Trust
 
