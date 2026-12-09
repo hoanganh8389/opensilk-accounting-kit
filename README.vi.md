@@ -19,6 +19,9 @@
 
 Kế toán là chỗ code sinh tự động sai mà không ai thấy: định khoản nhầm tài khoản, sửa bút toán đã ghi, một hoá đơn bán ghi hai lần. OpenSilk Accounting Kit chỉ cho agent của anh em (Claude Code, Cursor, Codex, Gemini CLI) tới một lõi kế toán đã ghim, đã thi hành sẵn các nguyên tắc ghi sổ. Agent viết phần tích hợp và màn nghiệp vụ, không bao giờ tự viết logic ghi sổ. Anh em giữ quyền với sổ sách, đỡ tốn thời gian và token dựng lại sổ cái, và đóng gói nhanh app POS, shop hay kế toán trên mã của mình.
 
+<!-- [2026-12-10 12:45 AM Johnny Chu - Chu Hoàng Anh] RETAIL-KEYWORDS — opensilk-growth registry/keywords.json: retail clusters for this repo (owner retail leadership positioning 2026-12-09) -->
+**Cho chuỗi bán lẻ:** kit là lối tắt tới **tự động hóa kế toán bán lẻ** (retail accounting automation) và luồng **từ đơn hàng đến sổ cái** (order-to-ledger): trỏ agent vào một luồng POS, cửa hàng hay sàn TMĐT, nó ghi từng đơn bán, trả hàng, thanh toán vào sổ cái open-ketoan thay vì tự chế một sổ cái.
+
 <!-- [2026-12-08 12:03 AM Johnny Chu - Chu Hoàng Anh] README-STANDARD — mục 2: nỗi đau + Dual Trust, bảng hai trục, trạng thái thật -->
 ## Nỗi đau, và vì sao cần Dual Trust
 
