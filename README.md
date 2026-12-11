@@ -114,7 +114,7 @@ The kernel enforces four rules: no valid business document, no journal entry; an
 | Lifecycle check: purchase → stock → sale → cost → P&L → close | open-ketoan | partial (monthly average cost; FIFO on the roadmap) |
 | Item master, presets, MCP for AI assistants, fixed assets, modules | open-ketoan | partial |
 | Manufacturing costing | open-ketoan | planned (gate not open) |
-| Modules, documents, identities | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.7.0` | partial |
+| Modules, documents, identities | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` | partial |
 | Kit helper `tools/opensilk.mjs` and skill [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | this repo | shipped |
 
 Exact status, limits and files to read: [`opensilk.json`](opensilk.json).
