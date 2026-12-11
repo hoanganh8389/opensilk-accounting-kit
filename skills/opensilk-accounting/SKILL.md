@@ -36,6 +36,7 @@ Present `reuse`, `notYetAvailable`, `customWork` and `blockers`. **Wait for appr
 ## 3. Get the sources (after approval)
 
 - Always: `node <kit>/tools/opensilk.mjs fetch --project <app>`, and add `.opensilk/` to `.gitignore`.
+- Then add the Business App Starter docs (bizcity-platform PHASE-006): `node <kit>/tools/opensilk.mjs starter --project <app> --need <needs> --dry-run`, show the list, and after approval run it without `--dry-run`. It writes `docs/BUSINESS-SPEC.md` (the user describes the business with numeric examples), `docs/00-CANON.md`, `docs/CAPABILITY-MAP.md` (pre-filled from the plan as undecided candidates), `docs/ACCEPTANCE.md`, `AGENTS.md`, `CLAUDE.md` and a PR template, and **never overwrites an existing file** (re-running is safe; a kept map returns its rows to merge by hand). If it reports `INDEX_STALE`, verify each map row in the vendored source at the pinned tag, not in the library index.
 - Path A: `git clone https://github.com/hoanganh8389/open-ketoan.git <app> && git -C <app> switch -c my-app <commit from opensilk.json>`; then follow its README quick install. Its `AGENTS.md` and `skills/` now govern the project.
 - Path B: the user needs a running open-ketoan server and an API key; the README quick install in the vendored copy explains both. Do not start servers without approval.
 
