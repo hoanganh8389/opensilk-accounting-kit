@@ -1,0 +1,30 @@
+{
+  "schema_version": "bizcity_agent_receipt@1",
+  "run_id": "6f333c08-1d60-4754-a8c6-5ea9470de6e1",
+  "repo": "hoanganh8389/opensilk-accounting-kit",
+  "work": {
+    "base_sha": "5d5c678d578c2922f69693e736971b18d0d89c17",
+    "files": 4,
+    "files_digest": "sha256:026aaa4df187d0472dbf81a391b5558235062b2771e24721cb89cee86f76188d"
+  },
+  "discovery": [
+    "thu-vien open-silk@0.8.0-beta.22 bol_search@5 sha256:361bc62f18ca q=\"ghim lõi và chuẩn mới cho bộ khởi tạo ứng dụng\" => @bizcity/platform/core/authz/catalog#codePermissions, @bizcity/platform/config/env#checkEnv (partial)"
+  ],
+  "decisions": [
+    {
+      "capability": "release.core-pin",
+      "decision": "KNOWLEDGE",
+      "reason": "move the pinned core to beta.22 and the library pin to the current one"
+    }
+  ],
+  "evidence": [],
+  "policy": "opensilk_common@1",
+  "created_at": "2026-12-12T18:24:58Z",
+  "receipt_id": "oar_92d65792d65241809bc7bde264093c83",
+  "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+    "value": "kptVbpCyPDNtvv8/aNvMSHGGrxSvr51FAzhXrsamnnGGCGfQ9nU3oLK6jZeRlTov1S27GumV31ss5CGsxBwLAg=="
+  }
+}
