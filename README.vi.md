@@ -114,7 +114,7 @@ Lõi thi hành bốn nguyên tắc: không có chứng từ hợp lệ thì khô
 | Kiểm vòng đời: mua → kho → bán → giá vốn → lãi lỗ → khoá kỳ | open-ketoan | một phần (giá vốn bình quân tháng; FIFO trong lộ trình) |
 | Danh mục hàng hoá, bộ cấu hình theo ngành, MCP cho trợ lý AI, tài sản cố định, module | open-ketoan | một phần |
 | Tính giá thành sản xuất | open-ketoan | kế hoạch (cổng chưa mở) |
-| Module, chứng từ, định danh | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.20` | một phần |
+| Module, chứng từ, định danh | [open-silk](https://github.com/hoanganh8389/open-silk) `v0.8.0-beta.21` | một phần |
 | Công cụ `tools/opensilk.mjs` và skill [`opensilk-accounting`](skills/opensilk-accounting/SKILL.md) | repo này | đã có |
 
 Trạng thái, giới hạn và tệp cần đọc: [`opensilk.json`](opensilk.json).
