@@ -1,0 +1,28 @@
+{
+  "schema_version": "bizcity_agent_receipt@1",
+  "run_id": "cd464474-9091-4e76-b2cd-70f33375d55a",
+  "repo": "hoanganh8389/opensilk-accounting-kit",
+  "work": {
+    "base_sha": "49ebe28c22aefb495759d5928f9399d66bacbaf2",
+    "files": 1,
+    "files_digest": "sha256:f74399065f963337477d04c899666b8cd9cbe35cfdc1a39077fc8a190e821f7a"
+  },
+  "discovery": [],
+  "decisions": [
+    {
+      "capability": "open-agent.claim",
+      "decision": "KNOWLEDGE",
+      "reason": "the maintainer lists their agent in this repository"
+    }
+  ],
+  "evidence": [],
+  "policy": "opensilk_common@1",
+  "created_at": "2026-12-12T15:01:52Z",
+  "receipt_id": "oar_9e783082970d889d7a3dac8469b5ddd9",
+  "agent": "oa_4c01c3bb96cf38782a72c1aa5024601b",
+  "signature": {
+    "alg": "ed25519",
+    "public_key": "tsAgTfZCFHtcgPdrs1yAy5/CrMsDLnsrqtwl7F7CE6k=",
+    "value": "B4v19GZCdxw169UjzUPBvtwkKDNpQNW2uMkOcj47BcYJ/K4aZ9UTGgCqLB9hVGZgwSb4IaqUDrhr+2h59JIiAA=="
+  }
+}
