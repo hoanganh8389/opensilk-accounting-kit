@@ -46,6 +46,7 @@ Start with `skills/open-ketoan-standard/SKILL.md` in the vendored copy (always),
 
 ## 5. Build the business part
 
+- **Search the library before writing a reusable function, type, action or component** (money rounding and approval steps included): `node .opensilk/bizcity-platform/tools/library-agent.mjs search "<intent>" --release <pinned core release>`, run from the app folder. It only reads. No match: search once more with a shorter word ("approval", not "manager approves a transfer"), then check the vendored source; "not found" is not proof that the core lacks it. <!-- [2026-12-13 12:27 AM Johnny Chu - Chu Hoàng Anh] LIB-LOOKUP -->
 - Write a pure `toDocument(event) → document` per document type, with tests and a sample file that passes the kernel's event check.
 - Send a business event only after it happened (goods moved, money changed hands, invoice issued). Quotes, carts, open orders: never.
 - Exactly one system sends each document type.
