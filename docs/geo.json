@@ -13,7 +13,8 @@
   "intents": [
     "build-accounting-software-with-ai",
     "post-pos-sales-to-ledger",
-    "agent-skills"
+    "agent-skills",
+    "less-rediscovery"
   ],
   "foundations": [
     {
